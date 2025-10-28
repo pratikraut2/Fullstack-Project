@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
@@ -40,113 +40,102 @@ function UpdateEmployee() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-          Update Employee
-        </h2>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-gray-100 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-lg mx-auto bg-white rounded-xl shadow-lg p-8">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-center text-gray-900">
+            Update Employee Details
+          </h2>
+          <p className="mt-2 text-center text-sm text-gray-600">
+            Make changes to employee information below
+          </p>
+        </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
-          <form className="space-y-6" onSubmit={updateEmp}>
+        <form onSubmit={updateEmp} className="space-y-6">
+          <div className="space-y-4">
             <div>
-              <label
-                htmlFor="id"
-                className="block text-sm font-medium text-gray-700"
-              >
+              <label className="block text-sm font-medium text-gray-700">
                 Employee ID
               </label>
-              <div className="mt-1">
-                <input
-                  id="id"
-                  name="id"
-                  type="text"
-                  required
-                  value={employee.id}
-                  readOnly
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-500 sm:text-sm"
-                />
-              </div>
+              <input
+                type="text"
+                name="id"
+                value={employee.id}
+                readOnly
+                className="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md text-sm
+                  shadow-sm text-gray-500 cursor-not-allowed"
+              />
             </div>
 
             <div>
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-gray-700"
-              >
+              <label className="block text-sm font-medium text-gray-700">
                 Name
               </label>
-              <div className="mt-1">
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  value={employee.name}
-                  onChange={inputHandler}
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                />
-              </div>
+              <input
+                type="text"
+                name="name"
+                value={employee.name}
+                onChange={inputHandler}
+                className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm
+                  shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                  focus:border-blue-500 transition duration-150 ease-in-out"
+                required
+              />
             </div>
 
             <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700"
-              >
+              <label className="block text-sm font-medium text-gray-700">
                 Email
               </label>
-              <div className="mt-1">
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  value={employee.email}
-                  onChange={inputHandler}
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                />
-              </div>
+              <input
+                type="email"
+                name="email"
+                value={employee.email}
+                onChange={inputHandler}
+                className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm
+                  shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                  focus:border-blue-500 transition duration-150 ease-in-out"
+                required
+              />
             </div>
 
             <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700"
-              >
+              <label className="block text-sm font-medium text-gray-700">
                 Password
               </label>
-              <div className="mt-1">
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  required
-                  value={employee.password}
-                  onChange={inputHandler}
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                />
-              </div>
+              <input
+                type="password"
+                name="password"
+                value={employee.password}
+                onChange={inputHandler}
+                className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm
+                  shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+                  focus:border-blue-500 transition duration-150 ease-in-out"
+                required
+              />
             </div>
+          </div>
 
-            <div className="flex justify-between space-x-4">
-              <button
-                type="button"
-                onClick={() => navigate("/dashboard")}
-                className="w-full flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-              >
-                Update
-              </button>
-            </div>
-          </form>
-        </div>
+          <div className="flex space-x-4">
+            <button
+              type="submit"
+              className="flex-1 py-2.5 px-4 border border-transparent rounded-md shadow-sm text-sm
+                font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2
+                focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out"
+            >
+              Update Employee
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/dashboard')}
+              className="flex-1 py-2.5 px-4 border border-gray-300 rounded-md shadow-sm text-sm
+                font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2
+                focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );
